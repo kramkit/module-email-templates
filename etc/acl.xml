@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Backend::marketing">
+                    <resource id="Magento_Backend::marketing_communications">
+                        <resource id="KramKit_EmailTemplates::studio" title="KramKit Email Studio" translate="title" sortOrder="11">
+                            <resource id="KramKit_EmailTemplates::edit" title="Edit and review designs" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::upload" title="Upload images and attachments" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::transfer" title="Import and export design packages with files" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::migrate" title="Migrate legacy email templates" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::settings" title="Configure email settings" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::test" title="Send sample messages" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::orders" title="Preview with sales data" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::publish" title="Publish and assign email templates" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::approve" title="Approve reviewed revisions" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::schedule" title="Schedule approved revisions" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::library" title="Manage shared assets and brand kits" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::dynamic" title="Manage variables and carriers" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::delivery" title="View delivery history and analytics" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::resend" title="Resend safe sales notices" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::experiments" title="Manage approved email experiments" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::assistance" title="Use translation, writing and design assistance" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::team" title="Collaborate on designs and manage review tasks" translate="title"/>
+                            <resource id="KramKit_EmailTemplates::delete" title="Delete unpublished drafts" translate="title"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

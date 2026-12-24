@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="kramkit_email_design" resource="default" engine="innodb" comment="Email Studio Designs">
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" identity="true" comment="Design ID"/>
+        <column xsi:type="varchar" name="name" length="110" nullable="false" comment="Design Name"/>
+        <column xsi:type="varchar" name="source" length="180" nullable="false" comment="Email Event"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Design Store View"/>
+        <column xsi:type="varchar" name="scope" length="10" nullable="false" comment="Assignment Scope"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Current Version"/>
+        <column xsi:type="mediumtext" name="document" nullable="false" comment="Current Draft"/>
+        <column xsi:type="int" name="template_id" unsigned="true" nullable="true" comment="Published Magento Template"/>
+        <column xsi:type="int" name="published" unsigned="true" nullable="true" comment="Published Version"/>
+        <column xsi:type="varchar" name="fingerprint" length="64" nullable="true" comment="Published Content Digest"/>
+        <column xsi:type="text" name="delivery" nullable="true" comment="Published Mail Options"/>
+        <column xsi:type="text" name="assignment" nullable="true" comment="Previous Explicit Configuration"/>
+        <column xsi:type="varchar" name="workflow" nullable="false" length="16" default="draft" comment="Workflow"/>
+        <column xsi:type="smallint" name="requires_review" unsigned="true" nullable="false" default="0" comment="Require Independent Approval"/>
+        <column xsi:type="int" name="reviewer" unsigned="true" nullable="true" comment="Reviewer"/>
+        <column xsi:type="datetime" name="scheduled_at" nullable="true" comment="Scheduled At"/>
+        <column xsi:type="int" name="scheduled_by" unsigned="true" nullable="true" comment="Scheduled By"/>
+        <column xsi:type="smallint" name="scheduled_assign" unsigned="true" nullable="false" default="0" comment="Scheduled Assign"/>
+        <column xsi:type="datetime" name="deleted_at" nullable="true" comment="Deleted At"/>
+        <index referenceId="KRAMKIT_EMAIL_DESIGN_WORKFLOW_SCHEDULED_AT" indexType="btree"><column name="workflow"/><column name="scheduled_at"/></index>
+        <column xsi:type="timestamp" name="updated_at" default="CURRENT_TIMESTAMP" on_update="true" nullable="false" comment="Last Update"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="design_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_EMAIL_DESIGN_TEMPLATE_ID"><column name="template_id"/></constraint>
+        <index referenceId="KRAMKIT_EMAIL_DESIGN_STORE_ID_SOURCE" indexType="btree">
+            <column name="store_id"/><column name="source"/>
+        </index>
+    </table>
+    <table name="kramkit_email_revision" resource="default" engine="innodb" comment="Email Studio Revision History">
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" comment="Design ID"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Revision Number"/>
+        <column xsi:type="varchar" name="name" length="110" nullable="false" comment="Design Name"/>
+        <column xsi:type="mediumtext" name="document" nullable="false" comment="Draft Snapshot"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Admin User ID"/>
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" on_update="false" nullable="false" comment="Saved At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="design_id"/><column name="version"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_EMAIL_REVISION_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID" table="kramkit_email_revision" column="design_id" referenceTable="kramkit_email_design" referenceColumn="design_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_migration" resource="default" engine="innodb" comment="Imported Transactional Email History">
+        <column xsi:type="int" name="legacy_template_id" unsigned="true" nullable="false" comment="Original Email Template"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Destination Store View"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="180" comment="Event"/>
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" comment="Draft ID"/>
+        <column xsi:type="int" name="imported_version" unsigned="true" nullable="false" comment="Imported Revision"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="legacy_template_id"/>
+            <column name="store_id"/>
+            <column name="source"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_EMAIL_MIGRATION_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID" table="kramkit_email_migration" column="design_id" referenceTable="kramkit_email_design" referenceColumn="design_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_dynamic_settings" resource="default" engine="innodb" comment="Email Studio Dynamic Settings">
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store Id"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="mediumtext" name="settings" nullable="false" comment="Settings"/>
+        <column xsi:type="int" name="updated_by" unsigned="true" nullable="false" comment="Updated By"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="store_id"/></constraint>
+    </table>
+    <table name="kramkit_email_resource" resource="default" engine="innodb" comment="Email Studio Resource">
+        <column xsi:type="int" name="resource_id" unsigned="true" nullable="false" identity="true" comment="Resource Id"/>
+        <column xsi:type="varchar" name="kind" nullable="false" length="12" comment="Kind"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store Id"/>
+        <column xsi:type="varchar" name="name" nullable="false" length="110" comment="Name"/>
+        <column xsi:type="varchar" name="category" nullable="false" length="64" comment="Category"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Version"/>
+        <column xsi:type="mediumtext" name="data" nullable="false" comment="Data"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Author"/>
+        <column xsi:type="datetime" name="saved_at" nullable="false" comment="Saved At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="resource_id"/></constraint>
+    </table>
+    <table name="kramkit_email_resource_history" resource="default" engine="innodb" comment="Email Studio Resource History">
+        <column xsi:type="int" name="resource_id" unsigned="true" nullable="false" comment="Resource Id"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Version"/>
+        <column xsi:type="mediumtext" name="snapshot" nullable="false" comment="Snapshot"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Author"/>
+        <column xsi:type="datetime" name="saved_at" nullable="false" comment="Saved At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="resource_id"/><column name="version"/></constraint>
+    </table>
+    <table name="kramkit_email_baseline" resource="default" engine="innodb" comment="Email Studio Baseline">
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" comment="Design Id"/>
+        <column xsi:type="int" name="version" unsigned="true" nullable="false" comment="Version"/>
+        <column xsi:type="text" name="subject" nullable="false" comment="Subject"/>
+        <column xsi:type="mediumtext" name="html" nullable="false" comment="Html"/>
+        <column xsi:type="varchar" name="digest" nullable="false" length="64" comment="Digest"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Author"/>
+        <column xsi:type="datetime" name="saved_at" nullable="false" comment="Saved At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="design_id"/></constraint>
+    </table>
+    <table name="kramkit_email_experiment" resource="default" engine="innodb" comment="Email Studio Experiments">
+        <column xsi:type="int" name="experiment_id" unsigned="true" nullable="false" identity="true" comment="Experiment ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store View ID"/>
+        <column xsi:type="int" name="control_template_id" unsigned="true" nullable="false" comment="Control Template ID"/>
+        <column xsi:type="int" name="variant_template_id" unsigned="true" nullable="false" comment="Variant Template ID"/>
+        <column xsi:type="int" name="control_revision" unsigned="true" nullable="false" comment="Control Published Revision"/>
+        <column xsi:type="int" name="variant_revision" unsigned="true" nullable="false" comment="Variant Published Revision"/>
+        <column xsi:type="int" name="active_template_id" unsigned="true" nullable="true" comment="Active Control Template ID"/>
+        <column xsi:type="varchar" name="mode" length="8" nullable="false" comment="Experiment Mode"/>
+        <column xsi:type="smallint" name="split" unsigned="true" nullable="false" comment="Variant Traffic Percentage"/>
+        <column xsi:type="int" name="started_by" unsigned="true" nullable="false" comment="Starting Admin"/>
+        <column xsi:type="int" name="started_at" unsigned="true" nullable="false" comment="UTC Start Time"/>
+        <column xsi:type="int" name="stopped_by" unsigned="true" nullable="true" comment="Stopping Admin"/>
+        <column xsi:type="int" name="stopped_at" unsigned="true" nullable="true" comment="UTC Stop Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="experiment_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_MAIL_EXPERIMENT_ACTIVE"><column name="store_id"/><column name="active_template_id"/></constraint>
+    </table>
+    <table name="kramkit_email_delivery" resource="default" engine="innodb" comment="Email Delivery Log">
+        <column xsi:type="int" name="delivery_id" unsigned="true" nullable="false" identity="true" comment="Delivery ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Order ID"/>
+        <column xsi:type="varchar" name="order_number" length="50" nullable="true" comment="Order Reference"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="true" comment="Sales Entity ID"/>
+        <column xsi:type="varchar" name="template_code" length="120" nullable="false" comment="Template Identifier"/>
+        <column xsi:type="varchar" name="source" length="120" nullable="false" comment="Event Code"/>
+        <column xsi:type="varchar" name="recipient_mask" length="40" nullable="false" comment="Masked Recipient"/>
+        <column xsi:type="varchar" name="recipient_hash" length="64" nullable="false" comment="Recipient Search Key"/>
+        <column xsi:type="smallint" name="resendable" unsigned="true" nullable="false" default="0" comment="Safe Resend Eligible"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" comment="Transport Status"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="true" comment="Rendered Published Revision"/>
+        <column xsi:type="int" name="experiment_id" unsigned="true" nullable="true" comment="Email Experiment ID"/>
+        <column xsi:type="varchar" name="experiment_arm" length="1" nullable="true" comment="Email Experiment Arm"/>
+        <column xsi:type="varchar" name="provider" length="12" nullable="true" comment="SMTP Receipt Provider"/>
+        <column xsi:type="varchar" name="provider_status" length="16" nullable="true" comment="Provider Status"/>
+        <column xsi:type="varchar" name="provider_ref" length="64" nullable="true" comment="Provider Correlation Reference"/>
+        <column xsi:type="int" name="parent_id" unsigned="true" nullable="true" comment="Original Delivery ID"/>
+        <column xsi:type="int" name="author_id" unsigned="true" nullable="true" comment="Resending Admin ID"/>
+        <column xsi:type="int" name="created_at" unsigned="true" nullable="false" comment="UTC Creation Time"/>
+        <column xsi:type="int" name="expires_at" unsigned="true" nullable="false" comment="UTC Expiry Time"/>
+        <column xsi:type="varchar" name="open_token" length="64" nullable="true" comment="Open Tracking Reference Hash"/>
+        <column xsi:type="int" name="opened_at" unsigned="true" nullable="true" comment="UTC First Open"/>
+        <column xsi:type="int" name="clicked_at" unsigned="true" nullable="true" comment="UTC Last Click"/>
+        <column xsi:type="int" name="attributed_order_id" unsigned="true" nullable="true" comment="Attributed Purchase ID"/>
+        <column xsi:type="varchar" name="revenue_block" length="48" nullable="true" comment="Attributed Email Block Path"/>
+        <column xsi:type="int" name="purchased_at" unsigned="true" nullable="true" comment="UTC Purchase Attribution Time"/>
+        <column xsi:type="smallint" name="recommendation_purchase" unsigned="true" nullable="false" default="0" comment="Clicked Product Purchased"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="delivery_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_MAIL_DELIVERY_PARENT"><column name="parent_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_MAIL_DELIVERY_ATTRIBUTED_ORDER"><column name="attributed_order_id"/></constraint>
+        <constraint xsi:type="unique" referenceId="KRAMKIT_MAIL_DELIVERY_OPEN_TOKEN"><column name="open_token"/></constraint>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_EXPIRY" indexType="btree"><column name="expires_at"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_CREATED" indexType="btree"><column name="created_at"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_ORDER_NUMBER" indexType="btree"><column name="order_number"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_TEMPLATE" indexType="btree"><column name="template_code"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_RECIPIENT" indexType="btree"><column name="recipient_hash"/><column name="store_id"/><column name="clicked_at"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_EXPERIMENT" indexType="btree"><column name="experiment_id"/></index>
+        <index referenceId="KRAMKIT_MAIL_DELIVERY_PROVIDER" indexType="btree"><column name="provider_ref"/><column name="recipient_hash"/></index>
+    </table>
+    <table name="kramkit_email_delivery_link" resource="default" engine="innodb" comment="Email Public Link Tracking">
+        <column xsi:type="varchar" name="token" length="64" nullable="false" comment="Click Tracking Reference Hash"/>
+        <column xsi:type="int" name="delivery_id" unsigned="true" nullable="false" comment="Delivery ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" default="0" comment="Catalog Product ID or Storefront"/>
+        <column xsi:type="varchar" name="block_path" length="48" nullable="true" comment="Email Block Path"/>
+        <column xsi:type="varchar" name="campaign" length="80" nullable="false" default="" comment="Public Campaign Code"/>
+        <column xsi:type="int" name="clicked_at" unsigned="true" nullable="true" comment="UTC First Click"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="token"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KRAMKIT_MAIL_DELIVERY_LINK_FK" table="kramkit_email_delivery_link" column="delivery_id" referenceTable="kramkit_email_delivery" referenceColumn="delivery_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_archive_migration" resource="default" engine="innodb" comment="Email Studio Archive Migration">
+        <column xsi:type="varchar" name="origin_key" length="64" nullable="false" comment="Original Archive Entry"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Destination Store View"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="180" comment="Event"/>
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="true" comment="Draft ID"/>
+        <column xsi:type="int" name="imported_version" unsigned="true" nullable="false" default="0" comment="Imported Revision"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="origin_key"/><column name="store_id"/><column name="source"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="KK_EMAIL_ARCHIVE_MIGRATION_DESIGN_ID" table="kramkit_email_archive_migration" column="design_id" referenceTable="kramkit_email_design" referenceColumn="design_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_note" resource="default" engine="innodb" comment="Email Design Discussion">
+        <column xsi:type="int" name="note_id" unsigned="true" nullable="false" identity="true" comment="Note ID"/>
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" comment="Design ID"/>
+        <column xsi:type="int" name="revision" unsigned="true" nullable="false" comment="Revision"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Author"/>
+        <column xsi:type="int" name="assignee" unsigned="true" nullable="true" comment="Assigned Editor"/>
+        <column xsi:type="varchar" name="anchor" length="64" nullable="false" comment="Block Path"/>
+        <column xsi:type="text" name="body" nullable="false" comment="Comment"/>
+        <column xsi:type="int" name="closed_by" unsigned="true" nullable="true" comment="Resolved By"/>
+        <column xsi:type="timestamp" name="created_at" default="CURRENT_TIMESTAMP" nullable="false" on_update="false" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="note_id"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KK_EMAIL_NOTE_PARENT" table="kramkit_email_note" column="design_id" referenceTable="kramkit_email_design" referenceColumn="design_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_presence" resource="default" engine="innodb" comment="Email Editors">
+        <column xsi:type="int" name="design_id" unsigned="true" nullable="false" comment="Design ID"/>
+        <column xsi:type="int" name="author" unsigned="true" nullable="false" comment="Editor"/>
+        <column xsi:type="int" name="seen_at" unsigned="true" nullable="false" comment="Last Activity"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="design_id"/><column name="author"/></constraint>
+        <constraint xsi:type="foreign" referenceId="KK_EMAIL_PRESENCE_PARENT" table="kramkit_email_presence" column="design_id" referenceTable="kramkit_email_design" referenceColumn="design_id" onDelete="CASCADE"/>
+    </table>
+    <table name="kramkit_email_webhook_receipt" resource="default" engine="innodb" comment="Email Webhook Receipt Replay Protection">
+        <column xsi:type="varchar" name="token_hash" length="64" nullable="false" comment="Signed Token Digest"/>
+        <column xsi:type="int" name="expires_at" unsigned="true" nullable="false" comment="UTC Expiry Time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY"><column name="token_hash"/></constraint>
+        <index referenceId="KRAMKIT_MAIL_WEBHOOK_EXPIRY" indexType="btree"><column name="expires_at"/></index>
+    </table>
+</schema>

@@ -1,0 +1,7 @@
+<?php
+/** @var \KramKit\EmailTemplates\Block\Adminhtml\Studio $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="kk-studio" data-mage-init="<?= $escaper->escapeHtmlAttr($block->settings()) ?>">
+    <p><?= $escaper->escapeHtml(__('Opening the email workspace…')) ?></p>
+</div>

@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="kramkit_email_templates" translate="label" sortOrder="950" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>KramKit Email Templates</label>
+            <tab>sales</tab>
+            <resource>KramKit_EmailTemplates::settings</resource>
+            <group id="studio" translate="label" sortOrder="5" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Email Studio</label>
+                <field id="advanced_editor" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Start the editor with advanced tools</label>
+                    <comment>Show advanced tools when an admin opens the editor without a saved Basic or Advanced preference.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="attachments" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email Attachments</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Send Attachments</label>
+                    <comment>Controls attachments from published Email Studio designs across all store views.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="formats" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allowed Attachment Formats</label>
+                    <comment>The sending store view determines which files are attached. PDF also controls matching sales PDFs.</comment>
+                    <source_model>KramKit\EmailTemplates\Model\Mail\AttachmentFormats</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+            <group id="delivery" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email Delivery and Analytics</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Log Email Deliveries</label>
+                    <comment>Records delivery metadata and masked recipients for template email. Message content and attachments are excluded.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="retention" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>Delivery Log Retention in Days</label>
+                    <comment>Enter 1 to 90 days. The daily email delivery cleanup job removes expired rows.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-1-90</validate>
+                </field>
+                <field id="resend" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allow Safe Sales Resends</label>
+                    <comment>Sends a new plain-text notice to the verified original recipient. Requires delivery logging and a separate admin permission.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="regenerate" translate="label comment" type="select" sortOrder="35" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allow Regenerated Sales Emails</label>
+                    <comment>Also allow a fresh rendering of a currently assigned sales template without attachments. Requires safe resends and sales preview access.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="opens" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Measure Opens</label>
+                    <comment>Enable only when you have permission to measure email engagement for this store view.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="clicks" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Measure Campaign and Product Clicks</label>
+                    <comment>Eligible storefront links use first-party tracking. Enable only when you have permission to measure email engagement.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="purchases" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Attribute Purchases to Email Clicks</label>
+                    <comment>Matches checkout purchases by store and original recipient within seven days. Enable only when you have permission to associate purchases with email engagement.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="experiments" translate="label comment" type="select" sortOrder="61" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Run Email Experiments</label>
+                    <comment>Allows independently approved sales templates to be tested after starting an experiment in Delivery and Analytics.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="revenue" translate="label comment" type="select" sortOrder="62" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Measure Attributed Revenue</label>
+                    <comment>Requires click and purchase attribution. Reports net paid order amounts by currency, template, revision, block and experiment variant.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="provider" translate="label comment" type="select" sortOrder="65" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>SMTP Receipt Provider</label>
+                    <comment>Match the provider already configured for Magento SMTP. This setting adds receipt correlation and does not change transport settings.</comment>
+                    <source_model>KramKit\EmailTemplates\Model\Delivery\Providers</source_model>
+                </field>
+                <field id="postmark" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Record Postmark Delivery and Bounce Receipts</label>
+                    <comment>Enable for store views that send through Postmark SMTP. Configure its HTTPS webhook and secret separately.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="postmark_secret" translate="label comment" type="obscure" sortOrder="80" showInDefault="1">
+                    <label>Postmark Webhook Secret</label>
+                    <comment>Set a random 32 to 100 character secret using letters, digits, dots, underscores, tildes or hyphens. Use the same value in the X-KramKit-Postmark-Secret webhook header.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+                <field id="ses_configuration_set" translate="label comment" type="text" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Amazon SES Configuration Set</label>
+                    <comment>Use the configuration set that publishes delivery and bounce events to the SNS topic.</comment>
+                </field>
+                <field id="ses_topic" translate="label comment" type="text" sortOrder="100" showInDefault="1">
+                    <label>Amazon SNS Topic ARN</label>
+                    <comment>Use an AWS commercial-region topic with Signature Version 2 and raw message delivery disabled.</comment>
+                </field>
+                <field id="sendgrid_public_key" translate="label comment" type="textarea" sortOrder="110" showInDefault="1">
+                    <label>SendGrid Event Webhook Verification Key</label>
+                    <comment>Paste the public key from SendGrid after enabling signature verification.</comment>
+                </field>
+                <field id="mailgun_signing_key" translate="label comment" type="obscure" sortOrder="120" showInDefault="1">
+                    <label>Mailgun HTTP Webhook Signing Key</label>
+                    <comment>Paste the HTTP webhook signing key from Mailgun API Security.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+            </group>
+            <group id="assistance" translate="label" sortOrder="30" showInDefault="1">
+                <label>Translation and Writing Assistance</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enable Suggestions</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Grant assistance access only to trusted editors. With confirmation they can share text and an optional reference screenshot with the configured model. Order data and email attachments are excluded.</comment>
+                </field>
+                <field id="provider" translate="label" type="select" sortOrder="20" showInDefault="1">
+                    <label>Model Service</label>
+                    <source_model>KramKit\EmailTemplates\Model\Studio\LanguageService</source_model>
+                </field>
+                <field id="model" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Model ID</label>
+                    <comment>Use a model with JSON output. Screenshot references require image input as well.</comment>
+                </field>
+                <field id="key" translate="label" type="obscure" sortOrder="40" showInDefault="1">
+                    <label>Gemini API Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

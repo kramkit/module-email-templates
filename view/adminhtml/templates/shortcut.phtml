@@ -1,0 +1,9 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="admin__data-grid-header">
+    <a class="action-secondary" href="<?= $escaper->escapeUrl($block->getUrl('kkmail/studio/index')) ?>">
+        <?= $escaper->escapeHtml(__('Open KramKit Email Studio')) ?>
+    </a>
+</div>

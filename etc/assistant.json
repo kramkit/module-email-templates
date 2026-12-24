@@ -1,0 +1,14 @@
+{
+  "acl": "KramKit_EmailTemplates::settings",
+  "cache_types": [],
+  "fields": {
+    "advanced_editor": {
+      "path": "kramkit_email_templates/studio/advanced_editor",
+      "title": "Start Email Studio with advanced tools",
+      "scopes": ["default"],
+      "value": false,
+      "large_value": true,
+      "reason": "Basic mode keeps common tools easy to find. Advanced mode also shows merchandising, order and customer care tools and can help teams working with larger catalogs. Each admin can choose their own mode."
+    }
+  }
+}

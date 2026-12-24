@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Mail\Template\TransportBuilder">
+        <plugin name="kramkit_emailtemplates_direct" type="KramKit\EmailTemplates\Plugin\DirectEvent" sortOrder="-10"/>
+        <plugin name="kramkit_emailtemplates_mail" type="KramKit\EmailTemplates\Plugin\TransportBuilder"/>
+    </type>
+    <type name="KramKit\EmailTemplates\Model\Mail\Enhancer">
+        <arguments>
+            <argument name="invoices" xsi:type="object">Magento\Sales\Api\InvoiceRepositoryInterface\Proxy</argument>
+            <argument name="shipments" xsi:type="object">Magento\Sales\Api\ShipmentRepositoryInterface\Proxy</argument>
+            <argument name="creditmemos" xsi:type="object">Magento\Sales\Api\CreditmemoRepositoryInterface\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Email\Model\Template">
+        <plugin name="kramkit_emailtemplates_dynamic" type="KramKit\EmailTemplates\Plugin\DynamicTemplate" sortOrder="10"/>
+        <plugin name="kramkit_emailtemplates_item_details" type="KramKit\EmailTemplates\Plugin\ItemDetails"/>
+    </type>
+    <type name="Magento\Sales\Block\Items\AbstractItems">
+        <plugin name="kramkit_emailtemplates_sale_lines" type="KramKit\EmailTemplates\Model\Sales\ItemRenderer"/>
+    </type>
+    <type name="KramKit\EmailTemplates\Console\ImportTemplatesCommand">
+        <arguments>
+            <argument name="state" xsi:type="object">Magento\Framework\App\State</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="kramkit_email_import" xsi:type="object">KramKit\EmailTemplates\Console\ImportTemplatesCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Mail\TransportInterface">
+        <plugin name="kramkit_emailtemplates_delivery" type="KramKit\EmailTemplates\Plugin\DeliveryTransport" sortOrder="20"/>
+    </type>
+    <type name="Magento\Sales\Block\DataProviders\Email\Shipment\TrackingUrl">
+        <plugin name="kramkit_emailtemplates_tracking" type="KramKit\EmailTemplates\Plugin\DynamicTracking"/>
+    </type>
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="kramkit_email_templates/assistance/key" xsi:type="string">1</item>
+                <item name="kramkit_email_templates/delivery/mailgun_signing_key" xsi:type="string">1</item>
+                <item name="kramkit_email_templates/delivery/postmark_secret" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

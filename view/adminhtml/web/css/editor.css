@@ -1,0 +1,30 @@
+.kk-studio .ke-lane {
+    margin: 3px 0 7px 10px;
+    padding-inline-start: 7px;
+    border-inline-start: 1px solid var(--k-line);
+}
+
+.kk-studio .ke-lane > small {
+    display: block;
+    margin: 4px 0;
+    font-weight: 600;
+}
+
+.kk-studio .ke-library-group {
+    margin: 5px 0;
+    border-bottom: 1px solid var(--k-line);
+}
+
+.kk-studio .ke-library-group summary {
+    cursor: pointer;
+    padding: 5px 0 8px;
+    font-weight: 600;
+}
+
+.kk-studio .ke-layer[data-drop-edge="before"] {
+    box-shadow: inset 0 3px #087968;
+}
+
+.kk-studio .ke-layer[data-drop-edge="after"] {
+    box-shadow: inset 0 -3px #087968;
+}

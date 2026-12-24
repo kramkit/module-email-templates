@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="KramKit_EmailTemplates::studio" title="KramKit Email Studio" translate="title" module="KramKit_EmailTemplates" sortOrder="11" parent="Magento_Backend::marketing_communications" action="kkmail/studio/index" resource="KramKit_EmailTemplates::edit"/>
+    </menu>
+</config>

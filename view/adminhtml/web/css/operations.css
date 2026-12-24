@@ -1,0 +1,13 @@
+.kk-studio .ke-op-item{padding:1.2rem 0;border-bottom:1px solid #d5e0e0;overflow-wrap:anywhere;line-height:1.6}
+.kk-studio .ke-op-item small{color:#4b6061}
+.kk-studio .ke-team-note{white-space:pre-wrap;margin:.5rem 0}
+.kk-studio .ke-ai-demo{padding:2rem;border:1px solid #d5e0e0;border-radius:12px;margin-bottom:1.6rem}
+.kk-studio .ke-ai-demo strong{font-size:2rem}
+.kk-studio .ke-difference{max-width:100%;height:auto;margin:1.2rem auto}
+.kk-studio .ke-modal-main [data-targets] label[hidden]{display:none}
+.kk-studio [data-measure]{font-weight:600;margin:1.2rem 0}
+.kk-studio [data-act="team-board"].ke-attention{background:#fff1cf;color:#69421c}
+.kk-studio [data-source],.kk-studio [data-find]{width:100%;max-width:100%}
+.kk-studio [data-rules]{background:#f2f7f6;padding:1.2rem;border-radius:8px;margin-block:.6rem 1rem}
+.kk-studio [data-targets]{padding-block:.8rem}
+.kk-studio [data-act="auto-translate"]{margin-bottom:1rem}

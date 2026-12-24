@@ -1,0 +1,35 @@
+{
+    "name": "kramkit/module-email-templates",
+    "description": "KramKit Email Studio for responsive Magento transactional templates, revisions and scoped publishing",
+    "type": "magento2-module",
+    "license": "MIT",
+    "homepage": "https://kramkit.com/",
+    "require": {
+        "kramkit/module-core": "^0.1",
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "ext-zip": "*",
+        "symfony/console": "^6.4 || ^7.0 || ^8.0",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-dom": "*",
+        "endroid/qr-code": "^4.8 || ^5.0 || ^6.0",
+        "magento/framework": "^103.0.7",
+        "magento/module-backend": "^102.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-config": "^101.0",
+        "magento/module-email": "^101.1",
+        "magento/module-payment": "^100.4",
+        "magento/module-review": "^100.4",
+        "magento/module-sales-rule": "^101.2",
+        "magento/module-sales": "^103.0",
+        "magento/module-store": "^101.1",
+        "symfony/mime": "^6.4 || ^7.0 || ^8.0"
+    },
+    "autoload": {
+        "files": ["registration.php"],
+        "psr-4": {"KramKit\\EmailTemplates\\": ""}
+    }
+}

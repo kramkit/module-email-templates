@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="kramkit_email_release" instance="KramKit\EmailTemplates\Model\Studio\Release" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="kramkit_email_prune" instance="KramKit\EmailTemplates\Model\Delivery\Prune" method="execute">
+            <schedule>23 3 * * *</schedule>
+        </job>
+    </group>
+</config>

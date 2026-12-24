@@ -1,0 +1,14 @@
+.ke-dynamic-grid,.ke-dynamic-rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.ke-dynamic-rule{grid-template-columns:1.35fr 1fr 1fr auto;margin:8px 0}
+.ke-dynamic-group{padding:10px;border:1px solid #d5dce7;border-radius:6px;margin:12px 0;min-width:0}
+.ke-dynamic-group legend{padding:0 6px;font-weight:600;overflow-wrap:anywhere;max-width:100%}
+.ke-dynamic-group .ke-dynamic-group{border-inline-start:3px solid #9cadca}
+.ke-dynamic-group .ke-field,.ke-dynamic-grid .ke-field,.ke-dynamic-rule .ke-field{margin:0;min-width:0}
+.ke-dynamic-group .ke-field input,.ke-dynamic-group .ke-field select,.ke-dynamic-grid .ke-field input,.ke-dynamic-grid .ke-field select{width:100%;min-width:0}
+.ke-dynamic-scroll{overflow:auto}
+.ke-dynamic-records{width:100%;margin:12px 0;border-collapse:collapse}
+.ke-dynamic-records td,.ke-dynamic-records th{padding:8px;border-block-end:1px solid #d5dce7;text-align:left}
+.ke-dynamic-variables{padding:0;list-style:none}
+.ke-dynamic-variables li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0;border-block-end:1px solid #d5dce7}
+.ke-dynamic-variables code,.ke-dynamic-group output{overflow-wrap:anywhere}
+@media (max-width:720px){.ke-dynamic-grid,.ke-dynamic-rule{grid-template-columns:repeat(2,minmax(0,1fr))}}

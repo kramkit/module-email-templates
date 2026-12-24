@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <kramkit_email_templates>
+            <studio>
+                <advanced_editor>0</advanced_editor>
+            </studio>
+            <attachments>
+                <enabled>1</enabled>
+                <formats>pdf,txt,csv,png,jpeg</formats>
+            </attachments>
+            <delivery>
+                <enabled>0</enabled>
+                <retention>30</retention>
+                <resend>0</resend>
+                <regenerate>0</regenerate>
+                <opens>0</opens>
+                <clicks>0</clicks>
+                <purchases>0</purchases>
+                <postmark>0</postmark>
+                <experiments>0</experiments>
+                <revenue>0</revenue>
+                <provider>legacy</provider>
+            </delivery>
+        </kramkit_email_templates>
+    </default>
+</config>

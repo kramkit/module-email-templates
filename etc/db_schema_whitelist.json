@@ -1,0 +1,249 @@
+{
+    "kramkit_email_design": {
+        "column": {
+            "design_id": true,
+            "name": true,
+            "source": true,
+            "store_id": true,
+            "scope": true,
+            "version": true,
+            "document": true,
+            "template_id": true,
+            "published": true,
+            "fingerprint": true,
+            "delivery": true,
+            "assignment": true,
+            "updated_at": true,
+            "workflow": true,
+            "requires_review": true,
+            "reviewer": true,
+            "scheduled_at": true,
+            "scheduled_by": true,
+            "scheduled_assign": true,
+            "deleted_at": true
+        },
+        "index": {
+            "KRAMKIT_EMAIL_DESIGN_STORE_ID_SOURCE": true,
+            "KRAMKIT_EMAIL_DESIGN_WORKFLOW_SCHEDULED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_DESIGN_TEMPLATE_ID": true
+        }
+    },
+    "kramkit_email_revision": {
+        "column": {
+            "design_id": true,
+            "version": true,
+            "name": true,
+            "document": true,
+            "author": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_REVISION_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID": true
+        }
+    },
+    "kramkit_email_migration": {
+        "column": {
+            "legacy_template_id": true,
+            "store_id": true,
+            "source": true,
+            "design_id": true,
+            "imported_version": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_MIGRATION_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID": true
+        }
+    },
+    "kramkit_email_dynamic_settings": {
+        "column": {
+            "store_id": true,
+            "revision": true,
+            "settings": true,
+            "updated_by": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_email_resource": {
+        "column": {
+            "resource_id": true,
+            "kind": true,
+            "store_id": true,
+            "name": true,
+            "category": true,
+            "version": true,
+            "data": true,
+            "author": true,
+            "saved_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_email_resource_history": {
+        "column": {
+            "resource_id": true,
+            "version": true,
+            "snapshot": true,
+            "author": true,
+            "saved_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_email_baseline": {
+        "column": {
+            "design_id": true,
+            "version": true,
+            "subject": true,
+            "html": true,
+            "digest": true,
+            "author": true,
+            "saved_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "kramkit_email_delivery": {
+        "column": {
+            "delivery_id": true,
+            "store_id": true,
+            "order_id": true,
+            "order_number": true,
+            "entity_id": true,
+            "template_code": true,
+            "source": true,
+            "recipient_mask": true,
+            "recipient_hash": true,
+            "resendable": true,
+            "status": true,
+            "provider_status": true,
+            "provider_ref": true,
+            "parent_id": true,
+            "author_id": true,
+            "created_at": true,
+            "expires_at": true,
+            "open_token": true,
+            "opened_at": true,
+            "clicked_at": true,
+            "attributed_order_id": true,
+            "purchased_at": true,
+            "recommendation_purchase": true,
+            "revision": true,
+            "experiment_id": true,
+            "experiment_arm": true,
+            "provider": true,
+            "revenue_block": true
+        },
+        "index": {
+            "KRAMKIT_EMAIL_DELIVERY_EXPIRES_AT": true,
+            "KRAMKIT_EMAIL_DELIVERY_CREATED_AT": true,
+            "KRAMKIT_EMAIL_DELIVERY_ORDER_NUMBER": true,
+            "KRAMKIT_EMAIL_DELIVERY_TEMPLATE_CODE": true,
+            "KRAMKIT_EMAIL_DELIVERY_RECIPIENT_HASH_STORE_ID_CLICKED_AT": true,
+            "KRAMKIT_EMAIL_DELIVERY_PROVIDER_REF_RECIPIENT_HASH": true,
+            "KRAMKIT_EMAIL_DELIVERY_EXPERIMENT_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_DELIVERY_PARENT_ID": true,
+            "KRAMKIT_EMAIL_DELIVERY_ATTRIBUTED_ORDER_ID": true,
+            "KRAMKIT_EMAIL_DELIVERY_OPEN_TOKEN": true
+        }
+    },
+    "kramkit_email_delivery_link": {
+        "column": {
+            "token": true,
+            "delivery_id": true,
+            "product_id": true,
+            "campaign": true,
+            "clicked_at": true,
+            "block_path": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_AAE73AB23B3625C5547452B84C80BC32": true
+        }
+    },
+    "kramkit_email_archive_migration": {
+        "column": {
+            "origin_key": true,
+            "store_id": true,
+            "source": true,
+            "design_id": true,
+            "imported_version": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_CD945F8C643D6C4C05C3518142DEEF02": true
+        }
+    },
+    "kramkit_email_experiment": {
+        "column": {
+            "experiment_id": true,
+            "store_id": true,
+            "control_template_id": true,
+            "variant_template_id": true,
+            "control_revision": true,
+            "variant_revision": true,
+            "active_template_id": true,
+            "mode": true,
+            "split": true,
+            "started_by": true,
+            "started_at": true,
+            "stopped_by": true,
+            "stopped_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_EXPERIMENT_STORE_ID_ACTIVE_TEMPLATE_ID": true
+        }
+    },
+    "kramkit_email_note": {
+        "column": {
+            "note_id": true,
+            "design_id": true,
+            "revision": true,
+            "author": true,
+            "assignee": true,
+            "anchor": true,
+            "body": true,
+            "closed_by": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_NOTE_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID": true
+        }
+    },
+    "kramkit_email_presence": {
+        "column": {
+            "design_id": true,
+            "author": true,
+            "seen_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "KRAMKIT_EMAIL_PRESENCE_DESIGN_ID_KRAMKIT_EMAIL_DESIGN_DESIGN_ID": true
+        }
+    },
+    "kramkit_email_webhook_receipt": {
+        "column": {
+            "token_hash": true,
+            "expires_at": true
+        },
+        "index": {
+            "KRAMKIT_EMAIL_WEBHOOK_RECEIPT_EXPIRES_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

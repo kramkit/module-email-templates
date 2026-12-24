@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="KramKit_EmailTemplates::css/studio.css"/>
+        <css src="KramKit_EmailTemplates::css/editor.css"/>
+        <css src="KramKit_EmailTemplates::css/dynamic.css"/>
+        <css src="KramKit_EmailTemplates::css/delivery.css"/>
+        <css src="KramKit_EmailTemplates::css/workspace.css"/>
+        <css src="KramKit_EmailTemplates::css/creative.css"/>
+        <css src="KramKit_EmailTemplates::css/operations.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="KramKit\EmailTemplates\Block\Adminhtml\Studio" name="kramkit.email.studio" template="KramKit_EmailTemplates::studio.phtml" cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>
