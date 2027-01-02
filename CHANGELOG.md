@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1-rc.1
+
+The studio checks reference image data against its size limit before using it in an email design.
+
+Use the normal Magento deployment process and clean the affected caches. Verify this prerelease in staging.
+
 ## 2.2.0
 
 - Added complete editable email suggestions from a description, an optional reference screenshot or both. Each request requires consent. The review step offers a sample, a revision path and one-step Undo after applying.

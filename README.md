@@ -2,7 +2,13 @@
 
 > [Guided demo](https://kramkit.com/extensions/email-studio/#demo) · [Screenshots](https://kramkit.com/extensions/email-studio/#extension-screenshots-title) · [Installation](https://kramkit.com/extensions/email-studio/#installation) · [Check compatibility](https://kramkit.com/tools/compatibility/) · [Request a free assessment](https://kramkit.com/assessment/?service=install&module=email-studio)
 
-**KramKit_EmailTemplates 2.2.0** is a visual editor for Magento transactional emails. Start from the storefront theme, retain Magento's event data and customer actions, then publish into the native Email Templates collection. Installation alone leaves existing mail and assignments unchanged.
+## 2.2.1-rc.1 · Staging release
+
+The studio checks reference image data against its size limit before using it in an email design.
+
+Test on a staging copy before production use. Use the normal Magento deployment process and clean the affected caches.
+
+**KramKit_EmailTemplates 2.2.1-rc.1** is a visual editor for Magento transactional emails. Start from the storefront theme, retain Magento's event data and customer actions, then publish into the native Email Templates collection. Installation alone leaves existing mail and assignments unchanged.
 
 ## Installation
 
