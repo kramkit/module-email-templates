@@ -14,11 +14,14 @@ final class ReferenceImage
     public static function upload(array $file): string
     {
         $path = $file['tmp_name'] ?? null;
-        if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_string($path) || !is_uploaded_file($path)
-            || filesize($path) > self::MAX_BYTES) {
+        if (($file['error'] ?? null) !== UPLOAD_ERR_OK || !is_string($path) || !is_uploaded_file($path)) {
             throw new LocalizedException(__('Choose a PNG, JPEG or WebP screenshot up to 5 MB and check the server upload limit.'));
         }
-        return self::jpeg((string)file_get_contents($path));
+        $bytes = @file_get_contents($path, false, null, 0, self::MAX_BYTES + 1);
+        if ($bytes === false || strlen($bytes) > self::MAX_BYTES) {
+            throw new LocalizedException(__('Choose a PNG, JPEG or WebP screenshot up to 5 MB and check the server upload limit.'));
+        }
+        return self::jpeg($bytes);
     }
 
     public static function jpeg(string $bytes): string
